@@ -69,6 +69,13 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .talks li:last-child{border-bottom:1px solid rgba(255,255,255,.4)}
 .talks time{width:66px;flex-shrink:0}
 
+[hidden]{display:none!important}
+.notice{display:flex;gap:12px;align-items:center;margin-top:26px;padding:16px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.08);text-decoration:none;color:#fff}
+.notice .nt{flex:1 1 auto;min-width:0;line-height:1.5}
+.notice .tag{display:inline-block;margin-bottom:9px;font-size:10.5px;font-weight:700;letter-spacing:.14em;line-height:1;padding:5px 7px;background:#fff;color:var(--teal)}
+.notice .nt b{display:block;font-size:15px;font-weight:700}
+.notice .nt small{display:block;font-size:12.5px;color:rgba(255,255,255,.85);margin-top:5px}
+.notice .ar{flex:0 0 auto;opacity:.8}
 .course{display:flex;gap:14px;align-items:center;margin-top:28px;text-decoration:none}
 .course .thumb{position:relative;width:128px;flex-shrink:0;aspect-ratio:16/9}
 .course .thumb img{width:100%;height:100%;object-fit:cover}
@@ -217,6 +224,10 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
     <span class="thumb"><img src="assets/a0abe20d26.jpg" alt="認定講師講座的上課情形" loading="lazy"><span class="pl"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="#fff"/></svg></span></span>
     <span class="ct"><span data-i18n="course">看看認定講師講座的上課情形</span><small>YouTube</small></span>
   </a>
+  <a class="notice" data-ja-only href="/jokyu/" hidden lang="ja">
+    <span class="nt"><span class="tag">開催予定</span><b>個性心理學® 特別上級講座</b><small><span style="white-space:nowrap">2027.1.13（水）・14（木）</span>／<span style="white-space:nowrap">東京・銀座</span></small></span>
+    <span class="ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+  </a>
 </div>
 </section>
 
@@ -260,6 +271,7 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
     document.documentElement.lang = (l === 'ja') ? 'ja' : 'zh-Hant';
     [].forEach.call(document.querySelectorAll('[data-i18n]'), function(el){ var v = I18N[el.getAttribute('data-i18n')]; if (v) el.innerHTML = v[l]; });
     [].forEach.call(document.querySelectorAll('[data-href-zh]'), function(a){ a.href = a.getAttribute('data-href-' + l); });
+    [].forEach.call(document.querySelectorAll('[data-ja-only]'), function(el){ el.hidden = (l !== 'ja'); });
     [].forEach.call(document.querySelectorAll('[data-lang]'), function(a){ if (a.getAttribute('data-lang') === l) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
     try { localStorage.setItem('lang', l); } catch (e) {}
   }
